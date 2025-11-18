@@ -1,0 +1,23 @@
+# Dépendances pour l'application Vélib Station Finder
+
+# Base de données
+pymongo>=4.0.0
+
+# Géolocalisation  
+geopy>=2.3.0
+
+# Configuration environnement
+python-dotenv>=1.0.0
+
+# FastAPI (préparation pour l'API)
+fastapi[standard]>=0.104.0
+
+# Visualisation cartographique
+folium>=0.15.0
+
+# Templates et formulaires
+jinja2>=3.1.0
+python-multipart>=0.0.6
+
+# Logging et debugging
+colorlog>=6.7.0

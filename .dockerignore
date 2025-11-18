@@ -1,0 +1,33 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+*.egg-info/
+dist/
+build/
+
+# Virtual Environment
+.venv/
+venv/
+env/
+
+# IDE
+.vscode/
+.idea/
+
+# Git
+.git/
+.gitignore
+
+# Node modules (pour le dossier code/)
+node_modules/
+code/node_modules/
+
+# Logs
+*.log
+
+# OS
+.DS_Store
+Thumbs.db
