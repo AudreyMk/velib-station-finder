@@ -26,11 +26,53 @@ def generate_map(adresse, rayon=2000):
     ).add_to(m)
 
     for station in stations_list:
+        # Définir la couleur selon le cluster
+        cluster_id = station.get("cluster_id", -1)
+        
+        # Mapping des couleurs par cluster
+        cluster_colors = {
+            0: "green",      # Stations moyennement actives
+            1: "red",        # Stations sous-utilisées
+            2: "orange",     # Grandes stations sous-utilisées
+            3: "purple"      # Stations très actives
+        }
+        marker_color = cluster_colors.get(cluster_id, "blue")  # bleu par défaut si pas de cluster
+        
+        # Créer le popup avec toutes les infos
+        popup_html = f"""
+        <div style="font-family: Arial, sans-serif; width: 250px;">
+            <h4 style="margin: 0 0 10px 0; color: #2c3e50;">{station['name']}</h4>
+            <p style="margin: 5px 0; color: #7f8c8d; font-size: 12px;">📍 {station['city']} • {station['distance']}m</p>
+            <hr style="margin: 10px 0; border: none; border-top: 1px solid #ecf0f1;">
+            
+            <div style="margin: 8px 0;">
+                <span style="font-weight: bold;">🚴 Vélos disponibles:</span> {station['available_bikes']}
+            </div>
+            <div style="margin: 8px 0;">
+                <span style="font-weight: bold;">⚡ Vélos électriques:</span> {station['ebike']}
+            </div>
+            <div style="margin: 8px 0;">
+                <span style="font-weight: bold;">🅿️ Places libres:</span> {station['available_bike_stands']}
+            </div>
+            
+            <hr style="margin: 10px 0; border: none; border-top: 1px solid #ecf0f1;">
+            
+            <div style="background-color: #ecf0f1; padding: 10px; border-radius: 5px; margin-top: 10px;">
+                <div style="font-weight: bold; color: #2c3e50; margin-bottom: 5px;">
+                    {station.get('cluster_name', 'Non analysé')}
+                </div>
+                <div style="font-size: 12px; color: #34495e;">
+                    {station.get('cluster_description', '')}
+                </div>
+            </div>
+        </div>
+        """
+        
         folium.Marker(
             location=[station["coord"][1], station["coord"][0]], # Inverser lon/lat pour folium
             tooltip=station["name"],
-            popup=f"Station: {station['name']}",
-            icon=folium.Icon(icon="cloud", color="green"),
+            popup=folium.Popup(popup_html, max_width=300),
+            icon=folium.Icon(icon="bicycle", color=marker_color, prefix='fa'),
         ).add_to(m)
 
     # Ne plus ouvrir automatiquement dans le navigateur

@@ -1,0 +1,58 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+.venv/
+venv/
+ENV/
+env/
+*.egg-info/
+.pytest_cache/
+.coverage
+
+# Environment variables
+.env
+
+# IDE & Tools
+.vscode/
+.idea/
+.specify/
+.github/
+*.swp
+*.swo
+
+# Jupyter Notebook
+.ipynb_checkpoints/
+*.ipynb_checkpoints
+
+# Machine Learning outputs
+*.png
+*.html
+*.csv
+elbow_method.png
+clustering_capacity_vs_availability.png
+clustering_occupation_distribution.png
+clustering_map.html
+clustering_results.csv
+
+# Next.js
+code/node_modules/
+code/.next/
+code/out/
+code/build/
+code/.pnpm-store/
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Docker
+docker-compose.override.yml

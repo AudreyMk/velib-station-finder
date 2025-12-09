@@ -9,6 +9,10 @@ def get_nearest_velib(adresse, rayon=2000):
     # --- Input de l'adresse ---
     #adresse = input("Entrez une adresse à Paris : ")
     #rayon = int(input("Entrez le rayon de recherche en mètres : "))
+        
+    # Accéder aussi à la collection des clusters
+    collection_clusters = collection.database["Vlib_clusters"]
+    
 
     # --- Géocodage ---
     geolocator = Nominatim(user_agent="velib_locator")
@@ -16,12 +20,10 @@ def get_nearest_velib(adresse, rayon=2000):
 
     if not location:
         print("Adresse introuvable 😕")
-        #exit()
         return []
 
     user_coords = [location.longitude, location.latitude]
     print(f"Adresse convertie en coordonnées : {user_coords}")
-
 
     nearest_station = collection.find(
         {
@@ -48,6 +50,26 @@ def get_nearest_velib(adresse, rayon=2000):
         user_coords_geo = (location.latitude, location.longitude)
         distance = geodesic(user_coords_geo, station_coords).meters
         
+        # Récupérer les infos de clustering
+        cluster_info = collection_clusters.find_one({"name": name})
+        
+        # Définir les descriptions par cluster
+        cluster_descriptions = {
+            0: "→ Station équilibrée, disponibilité moyenne",
+            1: "→ Souvent vide, recommandé de choisir une autre station",
+            2: "→ Grande station avec peu de vélos actuellement",
+            3: "→ Souvent pleine de vélos, bon choix !"
+        }
+        
+        if cluster_info:
+            cluster_id = cluster_info.get('cluster_id', -1)
+            cluster_name = cluster_info.get('cluster_name', 'Inconnu')
+            cluster_description = cluster_descriptions.get(cluster_id, "→ Données non disponibles")
+        else:
+            cluster_id = -1
+            cluster_name = "Non analysé"
+            cluster_description = "→ Données de clustering non disponibles"
+        
         stations_list.append({
             "name": name, 
             "coord": coord,
@@ -55,7 +77,10 @@ def get_nearest_velib(adresse, rayon=2000):
             "ebike": ebike,
             "available_bike_stands": bike_stands,
             "city": city,
-            "distance": round(distance, 2)
+            "distance": round(distance, 2),
+            "cluster_id": cluster_id,
+            "cluster_name": cluster_name,
+            "cluster_description": cluster_description
         })
     return user_coords, stations_list
 
